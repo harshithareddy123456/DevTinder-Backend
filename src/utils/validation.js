@@ -10,4 +10,21 @@ const validateSignupData = (req) => {
   }
 };
 
-module.exports = { validateSignupData };
+const ValidateEditProfileData = (req) => {
+  const ALLOWED_UPDATES = [
+    "firstName",
+    "lastName",
+    "emailId",
+    "photoUrl",
+    "about",
+    "skills",
+    "age",
+    "gender",
+  ];
+  const isAllowed = Object.keys(req.body).every((update) =>
+    ALLOWED_UPDATES.includes(update)
+  );
+  return isAllowed;
+};
+
+module.exports = { validateSignupData, ValidateEditProfileData };
